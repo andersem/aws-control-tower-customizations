@@ -256,6 +256,7 @@ class CloudFormation(object):
                     # those stack instances.
                     elif (
                         self.event.get("StackInstanceAccountList") is not None
+                        and len(self.event.get("StackInstanceAccountList")) > 0
                         and len(existing_region_list) == 0
                     ):
                         account_id = self.event.get("StackInstanceAccountList")[0]
